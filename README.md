@@ -58,6 +58,22 @@ El sidebar, los contadores y la búsqueda se actualizan solos.
 
 ---
 
+## Sonido
+
+Los sonidos de la interfaz usan [ruido](https://ruido.ana.sh) (MIT), incluido dentro de `index.html` porque el sitio no tiene build step. Los clics y el tecleo se marcan con `data-ruido`; el hover y el foco están en `setupSound()`.
+
+Para actualizarlo, instalar `@anaarsonist/ruido`, crear `e.js` con la primera línea de abajo, correr el comando y pegar el resultado en el `<script>` de ruido:
+
+```js
+export { bind, play, setEnabled, setVolume, unlock } from "@anaarsonist/ruido";
+```
+
+```bash
+npx esbuild e.js --bundle --minify --format=iife --global-name=ruido --target=es2020 --outfile=ruido.js
+```
+
+---
+
 ## Development workflow
 
 Cambios al diseño/contenido se iteran en chat con Claude y se mergean vía PR.

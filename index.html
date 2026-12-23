@@ -224,15 +224,16 @@ a { color: inherit; text-decoration: none; }
 
 .sidebar-tools {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 32px;
 }
 
-.theme-toggle {
+.theme-toggle,
+.sound-toggle {
   flex: none;
   display: grid;
   place-items: center;
-  width: 42px;
+  width: 36px;
   height: 42px;
   color: var(--ink-soft);
   background: var(--bg-elev);
@@ -242,11 +243,16 @@ a { color: inherit; text-decoration: none; }
   transition: color .15s, border-color .15s;
 }
 
+.sound-toggle .icon-sound-off { display: none; }
+.sound-toggle[aria-pressed="false"] .icon-sound-off { display: block; }
+.sound-toggle[aria-pressed="false"] .icon-sound-on { display: none; }
+
 .theme-toggle .icon-moon { display: none; }
 [data-theme="light"] .theme-toggle .icon-moon { display: block; }
 [data-theme="light"] .theme-toggle .icon-sun { display: none; }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.sound-toggle:hover {
   color: var(--ink);
   border-color: var(--ink-faint);
 }
@@ -670,8 +676,19 @@ a { color: inherit; text-decoration: none; }
           <circle cx="11" cy="11" r="8"/>
           <path d="m21 21-4.3-4.3"/>
         </svg>
-        <input type="text" class="search" id="search" aria-label="Search resources" placeholder="Search…" />
+        <input type="text" class="search" id="search" data-ruido="type" aria-label="Search resources" placeholder="Search…" />
       </div>
+      <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Interface sounds" title="Turn sounds off">
+        <svg class="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+        </svg>
+        <svg class="icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="m22 9-6 6M16 9l6 6"/>
+        </svg>
+      </button>
+
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
         <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -699,7 +716,7 @@ a { color: inherit; text-decoration: none; }
     <div id="categoriesContainer"></div>
 
     <footer class="footer">
-      <a class="footer-curator" href="https://www.linkedin.com/in/jose-basanta-544052211/" target="_blank" rel="noopener">
+      <a class="footer-curator" data-ruido="open" data-ruido-emphasis="subtle" href="https://www.linkedin.com/in/jose-basanta-544052211/" target="_blank" rel="noopener">
         <span class="footer-copy">© <span id="footerYear">2026</span></span>
         <span class="footer-curated-by">Curated by</span>
         <span class="footer-avatar">
@@ -734,11 +751,40 @@ a { color: inherit; text-decoration: none; }
 
 </div>
 
-<button class="back-top" id="backTop" aria-label="Back to top">
+<button class="back-top" id="backTop" data-ruido="tap" aria-label="Back to top">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M18 15l-6-6-6 6"/>
   </svg>
 </button>
+
+<!-- ruido 0.2.1: interface sounds, bundled inline (see README) -->
+<script>
+/*! @anaarsonist/ruido 0.2.1 — https://ruido.ana.sh
+MIT License
+
+Copyright (c) 2026 ruido contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+var ruido=(()=>{var z=Object.defineProperty;var ut=Object.getOwnPropertyDescriptor;var lt=Object.getOwnPropertyNames;var ft=Object.prototype.hasOwnProperty;var dt=(e,t,n)=>t in e?z(e,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[t]=n;var mt=(e,t)=>{for(var n in t)z(e,n,{get:t[n],enumerable:!0})},pt=(e,t,n,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of lt(t))!ft.call(e,a)&&a!==n&&z(e,a,{get:()=>t[a],enumerable:!(r=ut(t,a))||r.enumerable});return e};var ht=e=>pt(z({},"__esModule",{value:!0}),e);var Y=(e,t,n)=>dt(e,typeof t!="symbol"?t+"":t,n);var Mn={};mt(Mn,{bind:()=>we,play:()=>ne,setEnabled:()=>be,setVolume:()=>Ee,unlock:()=>Me});function Ae(e){return{kind:e.kind,mode:e.mode,mix:Math.min(1,Math.max(0,e.mix??(e.mode==="send"?.25:1))),tail:Math.max(0,e.tail??0),build:e.build}}var yt=.5,re=new WeakMap;function Se(e,t,n){let r=re.get(e);r||re.set(e,r=new Map);let a=r.get(t);if(a)return a;let s=t.build(e);s.output.connect(n);let i={nodes:s,users:0};return r.set(t,i),i}function Ce(e,t,n){return Se(e,t,n).nodes}function _e(e,t,n){let r=Se(e,t,n);return r.timer!==void 0&&clearTimeout(r.timer),r.timer=void 0,r.users+=1,r.nodes}function Ie(e,t){let n=re.get(e),r=n?.get(t);!n||!r||r.users===0||(r.users-=1,!(r.users>0)&&(r.timer=setTimeout(()=>{r.users>0||n.get(t)!==r||(n.delete(t),r.nodes.output.disconnect())},(t.tail+yt)*1e3)))}function ae(e,t,n){let r=t.build(e),a=e.createGain();if(t.mix>=1)return n.connect(r.input),r.output.connect(a),a;let s=e.createGain();s.gain.value=1-t.mix;let i=e.createGain();return i.gain.value=t.mix,n.connect(s).connect(a),n.connect(r.input),r.output.connect(i).connect(a),a}function se(e){let t=e>>>0;return()=>{t=t+1831565813>>>0;let n=Math.imul(t^t>>>15,1|t);return n=n+Math.imul(n^n>>>7,61|n)^n,((n^n>>>14)>>>0)/2**32}}var Q=(e,t=Math.random)=>1+(t()*2-1)*e,Le=10,gt=.045;function kt(e,t,n,{decay:r=1.2,predelay:a=.01,damping:s=.5,width:i=1,seed:o=7}){let c=Math.log(1e3)/Math.max(.05,r),f=1+s*12,d=Math.floor(a*n);[e,t].forEach((u,T)=>{let b=se(o+T*7919),g=0,S=0;for(let m=d;m<u.length;m++){let w=(m-d)/n,_=Math.exp(-f*w/Math.max(.05,r));g+=_*(b()*2-1-g),u[m]=g*Math.exp(-c*w)}for(let m=0;m<Le;m++){let w=d+Math.floor(b()*gt*n);w<u.length&&(u[w]=(u[w]??0)+(b()*2-1)*.6*(1-m/Le))}for(let m=0;m<u.length;m++)S+=(u[m]??0)**2;let C=S>0?1/Math.sqrt(S):0;for(let m=0;m<u.length;m++)u[m]=(u[m]??0)*C});let v=Math.min(1,Math.max(0,i));for(let u=0;u<t.length;u++){let T=e[u]??0,b=t[u]??0,g=(T+b)/2;e[u]=g+(T-g)*v,t[u]=g+(b-g)*v}}function vt(e={}){let t=e.decay??1.2,n=e.predelay??.01;return Ae({kind:"reverb",mode:"send",mix:e.mix??.25,tail:t+n,build(r){let a=r.sampleRate,s=Math.max(1,Math.ceil((t+n)*a)),i=r.createBuffer(2,s,a);kt(i.getChannelData(0),i.getChannelData(1),a,e);let o=r.createBiquadFilter();o.type="lowpass",o.frequency.value=e.tone??6e3,o.Q.value=.5;let c=r.createConvolver();return c.normalize=!1,c.buffer=i,o.connect(c),{input:o,output:c}}})}function Ne(e={}){return vt({decay:.32,predelay:.008,damping:.6,tone:3800,mix:.08,...e})}var De={subtle:.8,normal:1,strong:1.12},ie={subtle:0,normal:1,strong:2},Tt=Ne();function Pe(e,t=[]){for(let n of e)Array.isArray(n)?Pe(n,t):t.push(n);return t}function oe(e){return typeof e=="object"&&e!==null&&e.__ruido==="cue"}function Re(e){return typeof e=="object"&&e!==null&&e.__ruido==="theme"}function bt(e){return oe(e)?e:{layers:Pe(e.layers),gain:e.gain??1,...e.vary?{vary:e.vary}:{},room:e.room??1,retrigger:e.retrigger??"replace",minInterval:e.minInterval??.02,effects:e.effects??[],__ruido:"cue"}}function Fe(e,t){let n=ie[t]??ie.normal;return e.filter(r=>!r.from||ie[r.from]<=n)}function Ve(e){let t=e.extends,n={...t?.cues??{}};for(let[r,a]of Object.entries(e.cues))n[r]=bt(a);return{name:e.name,cues:n,gain:e.gain??t?.gain??1,room:e.room??t?.room??1,space:e.space!==void 0?e.space:t?.space??Tt,__ruido:"theme"}}function Oe(e,t){let n=t,r=t;for(let a of e)a.mode==="insert"?n+=a.tail:a.mix>0&&(r=Math.max(r,n+a.tail));return{tail:Math.max(r,n),linger:n}}function Ge(e,t){return t.space&&t.space.mix*e.room*t.room>0?t.space:null}function He(e,t,n){let r=0,a=0,s=new Set;for(let o of t){if(!o.effects?.length||s.has(o.effects))continue;s.add(o.effects);let c=Oe(o.effects,0);r=Math.max(r,c.tail),a=Math.max(a,c.linger)}let i=Oe(e.effects,a);return r=Math.max(r,i.tail,n?i.linger+n.tail:0),{tail:r,linger:i.linger}}var Et=Math.log(1e3),ce=e=>Math.max(e,1e-4)/Et,Mt=(e,t,n)=>Math.min(n,Math.max(t,e));function wt(e,t={}){let n=(r,a)=>e[r]??t[r]??a;return{attack:Math.max(5e-4,n("attack",.002)),decay:Math.max(.001,n("decay",.2)),sustain:Mt(n("sustain",0),0,1),release:Math.max(.005,n("release",.15)),hold:Math.max(0,n("hold",.4)),peak:Math.max(0,n("peak",.2))}}function xt(e,t){return t===1?e:{...e,attack:e.attack*t,decay:e.decay*t,release:e.release*t,hold:e.hold*t}}function qt(e){return e.sustain>0?e.attack+e.hold+e.release:e.attack+e.decay}function At(e,t,n){if(n<=0)return 0;if(n<e.attack)return t*n/e.attack;let r=e.sustain*t;return r+(t-r)*Math.exp(-(n-e.attack)/ce(e.decay))}function St(e,t,n,r,a){e.setValueAtTime(0,r),e.linearRampToValueAtTime(n,r+t.attack),e.setTargetAtTime(t.sustain*n,r+t.attack,ce(t.decay));let s=t.sustain>0?1/0:r+t.attack+t.decay,i=!1,o=c=>{if(i||t.sustain===0)return s;i=!0;let f=Math.max(c,r);return e.cancelScheduledValues(f),e.setValueAtTime(At(t,n,f-r),f),e.setTargetAtTime(0,f,ce(t.release)),s=f+t.release,s};return!a&&t.sustain>0&&o(r+t.attack+t.hold),{get end(){return s},release:o}}var Be=.05,Ke=.006,Ct=.12,N=(e,t,n)=>Math.min(n,Math.max(t,e)),G=(e,t)=>e!==void 0&&Number.isFinite(e)?e:t;function Ue(e,t){return N(t,10,e.sampleRate/2*.95)}function ue(e,t,n,r,a,s){t.setValueAtTime(Ue(e,n),s),r!==void 0&&t.exponentialRampToValueAtTime(Ue(e,r),s+Math.max(.001,a))}function le(e,t,n,r){let{context:a,time:s}=e,i=a.createOscillator();i.frequency.value=t.rate;let o=a.createGain(),c=s+(t.delay??0)*e.stretch;return o.gain.setValueAtTime(0,s),o.gain.setValueAtTime(0,c),o.gain.linearRampToValueAtTime(r,c+Ct),i.connect(o).connect(n),i.start(s),i}function _t(e,t,n){let{context:r,time:a}=e,s=r.createBiquadFilter();s.type=t.type??"lowpass";let i=(t.track===!1?1:e.pitch)*e.force,o=t.glideTo===void 0?void 0:t.glideTo*i,c=t.glideTime===void 0?n.attack+n.decay:t.glideTime*e.stretch;return ue(r,s.frequency,t.frequency*i,o,c,a),t.q!==void 0&&(s.Q.value=t.q),s}function X(e,t,n){let{context:r,time:a}=e,s=xt(n,e.stretch),i=r.createGain(),o=St(i.gain,s,s.peak*e.force,a,e.held);if(t.pan){let d=r.createStereoPanner();d.pan.value=N(t.pan,-1,1),i.connect(d).connect(e.destination)}else i.connect(e.destination);let c=i,f=[];if(t.tremolo&&t.tremolo.depth>0){let d=N(t.tremolo.depth,0,1),h=r.createGain();h.gain.value=1-d/2,f.push(le(e,t.tremolo,h.gain,d/2)),h.connect(c),c=h}if(t.filter){let d=_t(e,t.filter,s);d.connect(c),c=d}return{input:c,env:s,voice(d){let h=[...d,...f],v=u=>{for(let T of h)try{T.stop(u)}catch{}};return Number.isFinite(o.end)&&v(o.end+Be),{get end(){return o.end},release(u){let T=o.release(u);return Number.isFinite(T)&&v(T+Be),T},stop(u){i.gain.cancelScheduledValues(u),i.gain.setTargetAtTime(0,u,Ke),v(u+Ke*8)}}}}}function $(e,t,n,r){let a=wt(t,n);return{kind:e,offset:Math.max(0,t.offset??0),length:qt(a),...t.from?{from:t.from}:{},...t.effects?.length?{effects:t.effects}:{},render:s=>r(s,a)}}function M(e={}){let t=e.frequency===void 0?void 0:{type:e.type??"bandpass",frequency:e.frequency,...e.q!==void 0?{q:e.q}:{},...e.glideTo!==void 0?{glideTo:e.glideTo}:{},...e.glideTime!==void 0?{glideTime:e.glideTime}:{},...e.track!==void 0?{track:e.track}:{}};return $("noise",e,{decay:.02},(n,r)=>{let a=X(n,{...e,...t?{filter:t}:{}},r),s=n.noise(e.color??"white"),i=n.context.createBufferSource();return i.buffer=s,i.loop=!0,i.connect(a.input),i.start(n.time,n.random()*s.duration),a.voice([i])})}function A(e){return $("tone",e,{},(t,n)=>{let r=X(t,e,n),{context:a,time:s}=t,i=a.createOscillator();i.type=e.waveform??"sine";let o=e.glideTime===void 0?r.env.attack+r.env.decay:e.glideTime*t.stretch;ue(a,i.frequency,e.frequency*t.pitch,e.glideTo===void 0?void 0:e.glideTo*t.pitch,o,s),e.detune&&(i.detune.value=e.detune);let c=[i];return e.vibrato&&e.vibrato.depth>0&&c.push(le(t,e.vibrato,i.detune,e.vibrato.depth)),i.connect(r.input),i.start(s),r.voice(c)})}var It={glass:[[1,1],[2.756,.3],[5.404,.1]],marimba:[[1,1],[3.99,.22],[9.85,.04]],bell:[[.5,.3],[1,1],[1.19,.4],[1.5,.22],[2,.3],[2.51,.14],[3.01,.08]],metal:[[1,1],[1.594,.45],[2.136,.32],[2.296,.2],[2.653,.14]],wood:[[1,1],[2.57,.18],[4.2,.05]]},Lt=.03,Nt=.5,Ot=.0025;function p(e){let{frequency:t,material:n="glass",hardness:r=2500,contact:a,damping:s=.75,ceiling:i=6e3,shimmer:o=0,decay:c=.4,peak:f=.1,attack:d=Ot,from:h,offset:v,pan:u,effects:T}=e,b=typeof n=="string"?It[n]:n,g={...v!==void 0?{offset:v}:{},...u!==void 0?{pan:u}:{},...T?{effects:T}:{}},S=b.filter(([C])=>t*C<=i).map(([C,m])=>{let _=m<Nt?h??"normal":h;return A({...g,frequency:t*C,attack:d,decay:Math.max(Lt,c/Math.max(C,1)**s),peak:f*m,..._?{from:_}:{}})});return o>0&&S.push(A({...g,frequency:t,detune:o,attack:d,decay:c*.9,peak:f*.5,from:h??"normal"})),r>0&&S.push(M({...g,type:"lowpass",frequency:r,q:.5,track:!1,attack:8e-4,decay:.004,peak:a??f*1.2,...h?{from:h}:{}})),S}var Dt=1.6,Pt=.018;function O(e,t={}){return A({attack:.001,decay:.03,peak:.2,...t,frequency:e*Dt,glideTo:e,glideTime:Pt})}function H(e,t={}){return M({type:"bandpass",q:1.2,attack:8e-4,decay:.005,peak:.25,...t,frequency:e})}function fe(e,t,n={}){let r=n.decay??.2;return M({type:"bandpass",q:1.4,attack:.012,peak:.2,color:"pink",...n,decay:r,frequency:e,glideTo:t,glideTime:n.attack!==void 0?n.attack+r:.012+r})}function de(e,t={}){return M({type:"lowpass",q:.7,attack:.001,decay:.05,peak:.3,color:"brown",...t,frequency:e})}var Z=Ve({name:"glass",cues:{tap:{gain:.94,vary:{pitch:.012,level:.12},layers:[H(4500,{peak:.12,from:"normal"}),p({frequency:1174.66,material:"glass",decay:.18,peak:.07,shimmer:9,hardness:0}),O(300,{decay:.026,peak:.16,from:"normal"}),p({frequency:587.33,material:"glass",decay:.26,peak:.06,hardness:0,from:"strong"}),O(150,{decay:.05,peak:.14,from:"strong"})]},type:{gain:2.7,minInterval:.035,vary:{pitch:.07,level:.2},layers:[M({type:"bandpass",frequency:3900,q:1.4,attack:.0015,decay:.005,peak:.09}),M({type:"bandpass",frequency:1550,q:3.5,attack:8e-4,decay:.014,peak:.42,from:"normal"}),M({type:"bandpass",frequency:310,q:2.5,attack:.0015,decay:.026,peak:.6}),M({type:"bandpass",frequency:140,q:2,attack:.002,decay:.04,peak:.7,from:"strong"})]},select:{gain:1.23,vary:{pitch:.01,level:.08},layers:[H(2800,{q:2.2,decay:.0075,peak:.22,from:"normal"}),O(415,{decay:.02,peak:.24}),p({frequency:1661,material:"glass",decay:.06,peak:.025,hardness:0,from:"normal"}),O(208,{decay:.032,peak:.2,from:"strong"})]},toggle:{gain:.81,layers:[H(1830,{q:1.6,decay:.015,peak:.24}),O(330,{decay:.034,peak:.3}),H(3150,{q:1.6,decay:.012,peak:.16,offset:.012,from:"normal"}),O(165,{decay:.04,peak:.2,from:"strong"})]},open:{gain:1.48,room:1.4,layers:[fe(700,2600,{attack:.03,decay:.2,peak:.16}),p({frequency:1318.5,material:"glass",decay:.32,peak:.05,offset:.05,hardness:1800,contact:.04}),p({frequency:659.25,material:"glass",decay:.4,peak:.045,offset:.05,hardness:0,from:"strong"})]},close:{gain:1.74,layers:[fe(2400,600,{attack:.01,decay:.18,peak:.15}),p({frequency:587.33,material:"glass",decay:.16,peak:.055,offset:.03,hardness:1200,contact:.04}),de(220,{decay:.06,peak:.22,offset:.03,from:"strong"})]},success:{gain:.99,room:2,retrigger:"stack",layers:[p({frequency:1046.5,material:"glass",decay:.7,peak:.07,shimmer:6,hardness:2200,contact:.05}),p({frequency:1567.98,material:"glass",decay:.8,peak:.06,offset:.075,hardness:2200,contact:.04}),p({frequency:2093,material:"glass",decay:.9,peak:.04,offset:.15,hardness:0,from:"strong"}),A({frequency:523.25,attack:.04,decay:.9,peak:.03,from:"strong"})]},warning:{gain:1.67,room:1.5,layers:[p({frequency:880,material:"glass",decay:.45,peak:.07,hardness:2e3,contact:.05}),p({frequency:880,material:"glass",decay:.5,peak:.055,offset:.14,hardness:2e3,contact:.04,from:"normal"}),p({frequency:659.25,material:"glass",decay:.5,peak:.04,offset:.14,hardness:0,from:"strong"})]},error:{gain:1.04,layers:[p({frequency:392,material:"marimba",decay:.24,peak:.12,hardness:1200,contact:.06}),p({frequency:311.13,material:"marimba",decay:.32,peak:.12,offset:.09,hardness:1200,contact:.06}),de(380,{decay:.05,peak:.18,from:"normal"}),p({frequency:155.56,material:"marimba",decay:.4,peak:.1,offset:.09,hardness:0,from:"strong"})]},notify:{gain:1.4,room:2.4,retrigger:"stack",layers:[p({frequency:1760,material:"glass",decay:1.1,peak:.055,shimmer:5,hardness:3e3,contact:.04}),p({frequency:2637,material:"glass",decay:1.2,peak:.04,offset:.09,hardness:0,from:"normal"}),p({frequency:880,material:"glass",decay:1.3,peak:.04,hardness:0,from:"strong"})]},loading:{gain:1.41,room:1.5,minInterval:0,layers:[A({frequency:220,attack:.3,decay:.4,sustain:.7,release:.5,hold:1.2,peak:.05,tremolo:{rate:3.2,depth:.35}}),A({frequency:330,detune:4,attack:.4,decay:.4,sustain:.6,release:.6,hold:1.2,peak:.03,tremolo:{rate:2.4,depth:.4,delay:.1}}),M({color:"pink",type:"bandpass",frequency:1200,q:.8,attack:.4,decay:.3,sustain:.8,release:.5,hold:1.2,peak:.02,from:"normal"}),A({frequency:110,attack:.5,decay:.5,sustain:.7,release:.7,hold:1.2,peak:.04,from:"strong"})]}}});var pe=new Map([[Z.name,Z]]),We=Z;function Ze(e){pe.set(e.name,e)}function ke(e){return e===void 0?We:Re(e)?(pe.has(e.name)||Ze(e),e):pe.get(e)??We}function Je(e,t){let n=ke(t);if(oe(e))return{cue:e,key:e,theme:n};if(typeof e!="string")return null;let r=Object.prototype.hasOwnProperty.call(n.cues,e)?n.cues[e]:void 0;return r?{cue:r,key:e,theme:n}:null}var Rt=35,me=.75,je=2049,Ft=2;function Vt(e){let t=Math.abs(e)-me;if(t<=0)return e;let n=1-me;return Math.sign(e)*(me+n*Math.tanh(t/n))}function Gt(e,t=1){let n=e.createGain(),r=e.createGain();r.gain.value=t;let a=e.createBiquadFilter();a.type="highpass",a.frequency.value=Rt,a.Q.value=.5;let s=e.createDynamicsCompressor();s.threshold.value=-12,s.knee.value=8,s.ratio.value=4,s.attack.value=.002,s.release.value=.12;let i=e.createWaveShaper();return i.curve=Float32Array.from({length:je},(o,c)=>Vt(2*c/(je-1)-1)),n.connect(a).connect(s).connect(i).connect(r).connect(e.destination),{input:n,level:r}}var ze=new WeakMap,Ht={white:1,pink:2,brown:3};function Bt(e,t,n=Ht[t]){let r=se(n);if(t==="white"){for(let s=0;s<e.length;s++)e[s]=r()*2-1;return}if(t==="pink"){let s=0,i=0,o=0,c=0,f=0,d=0,h=0;for(let v=0;v<e.length;v++){let u=r()*2-1;s=.99886*s+u*.0555179,i=.99332*i+u*.0750759,o=.969*o+u*.153852,c=.8665*c+u*.3104856,f=.55*f+u*.5329522,d=-.7616*d-u*.016898,e[v]=(s+i+o+c+f+d+h+u*.5362)*.11,h=u*.115926}return}let a=0;for(let s=0;s<e.length;s++)a=(a+.02*(r()*2-1))/1.02,e[s]=a*3.5}function he(e,t){let n=ze.get(e);n||ze.set(e,n=new Map);let r=n.get(t);if(r)return r;let a=Math.max(1,Math.floor(Ft*e.sampleRate)),s=e.createBuffer(1,a,e.sampleRate);return Bt(s.getChannelData(0),t),n.set(t,s),s}var Kt=["subtle","normal","strong"];function Ut(e){return Kt.includes(e)?e:"normal"}function Wt(e,t,n,r,a,s,i){let o=Ut(a.emphasis),c=Fe(n.layers,o);if(c.length===0)return null;let{vary:f}=n,d=2**(G(a.pitch,0)/12)*(f?.pitch?Q(f.pitch):1),h=f?.level?Q(f.level):1,v=Math.max(.1,G(a.stretch,1))*(f?.time?Q(f.time):1),u=e.createGain(),T=n.gain*r.gain*De[o]*N(G(a.volume,1),0,1);u.gain.value=T;let b=a.pan?N(a.pan,-1,1):0,g=Ge(n,r),{tail:S,linger:C}=He(n,c,g),m=[u],w=[u.gain],_=[],W=(l,k,E,P)=>{if(E<=0)return null;let q=e.createGain();q.gain.value=E,m.push(q);let I=l.connect(q);if(b&&!P){let R=e.createStereoPanner();R.pan.value=b,m.push(R),I=I.connect(R)}return I.connect(_e(e,k,t.input).input),_.push(k),q.gain},x=u,xe=[];for(let l of n.effects)l.mode==="insert"?(x=ae(e,l,x),m.push(x)):xe.push({effect:l,from:x});let it=x;if(b){let l=e.createStereoPanner();l.pan.value=b,x.connect(l),x=l,m.push(l)}x.connect(t.input);for(let{effect:l,from:k}of xe)k===it?W(x,l,l.mix,!0):W(k,l,l.mix,!1);g&&W(x,g,g.mix*n.room*r.room,!0);let qe=new Map,ot=l=>{let k=l.effects;if(!k?.length)return u;let E=qe.get(k);if(E)return E;let P=e.createGain();m.push(P);let q=P;for(let I of k){if(I.mode==="insert"){q=ae(e,I,q),m.push(q);continue}let R=W(q,I,I.mix*T,!1);R&&w.push(R)}return q.connect(u),qe.set(k,P),P},ct={context:e,pitch:d,force:h,stretch:v,held:s,random:Math.random,noise:l=>he(e,l)},j=c.map(l=>l.render({...ct,destination:ot(l),time:i+l.offset*v}));return{get end(){return Math.max(...j.map(l=>l.end))},tail:S,linger:C,release(l){return Math.max(...j.map(k=>k.release(l)))},stop(l){for(let k of j)k.stop(l)},fade(l,k){for(let E of w)E.cancelScheduledValues(l),E.setValueAtTime(E.value,l),E.setTargetAtTime(0,l,k/4);for(let E of j)E.stop(l+k)},disconnect(){for(let l of m)l.disconnect();for(let l of _)Ie(e,l);_=[]}}}var et=.004,jt=32,zt=.05,ve=.02,Yt=.25,Qt=300,Xt=1500,y=null,F=null,K=!0,ye=1,Ye=!1,V=!1,ge=0,B,L=new Set,U=new Map,Qe=new Map;function $t(){if(typeof window>"u")return null;let e=window;return e.AudioContext??e.webkitAudioContext??null}var Zt=()=>typeof performance<"u"?performance.now():Date.now();function Jt(){if(Ye||typeof window>"u")return;Ye=!0;let e=()=>{!V||!K||!y||y.state==="running"||y.resume().then(()=>{y?.state==="running"&&(V=!1)},()=>{})};for(let t of["pointerdown","keydown","touchend"])window.addEventListener(t,e,{capture:!0,passive:!0})}function tt(){if(y&&y.state!=="closed")return y;let e=$t();if(!e)return null;try{y=new e({latencyHint:"interactive"})}catch{return null}return F=null,L.clear(),U.clear(),Jt(),y}function nt(e){return F||(F=Gt(e,ye)),F}function rt(e,t=Qt){return e.state==="running"?Promise.resolve(!0):new Promise(n=>{let r=setTimeout(()=>{V=!0,n(!1)},t);e.resume().then(()=>{clearTimeout(r);let a=e.state==="running";a||(V=!0),n(a)},()=>{clearTimeout(r),V=!0,n(!1)})})}function at(){B!==void 0&&clearTimeout(B),B=void 0}function en(){at();let e=y;if(!e||L.size>0)return;let t=Math.max(Xt,(ge-e.currentTime+.5)*1e3);B=setTimeout(()=>{B=void 0,L.size===0&&e.state==="running"&&e.suspend().catch(()=>{})},t)}function tn(e){e.ended||(e.ended=!0,e.timer!==void 0&&clearTimeout(e.timer),e.rendered.disconnect(),L.delete(e),U.get(e.key)===e&&U.delete(e.key),L.size===0&&en())}function Te(e,t){let n=y;if(!n||!Number.isFinite(t))return;e.timer!==void 0&&clearTimeout(e.timer);let{tail:r,linger:a}=e.rendered;ge=Math.max(ge,t+r),e.timer=setTimeout(()=>tn(e),Math.max(0,t+a-n.currentTime+Yt)*1e3)}function te(e,t,n){e.ended||(e.fading=!0,e.rendered.fade(t,n),Te(e,t+n))}function nn(e,t,n,r){at();let a=nt(e),s=e.currentTime+et+Math.max(0,G(n.delay,0));if(t.cue.retrigger==="replace"){let d=U.get(t.key);d&&te(d,s,zt)}let i,o=0;for(let d of L)d.fading||(i??(i=d),o++);i&&o>=jt&&te(i,s,ve);let c=Wt(e,a,t.cue,t.theme,n,r,s);if(!c)return null;let f={key:t.key,rendered:c,ended:!1};return L.add(f),U.set(t.key,f),Te(f,c.end),f}var rn=class{constructor(){Y(this,"voice",null);Y(this,"releasedEarly",!1);Y(this,"cancelled",!1)}get playing(){return this.cancelled?!1:this.voice?!this.voice.ended:!0}attach(e){if(!e){this.cancelled=!0;return}this.voice=e,this.releasedEarly&&this.release()}get isCancelled(){return this.cancelled}release(){let e=this.voice;if(!e){this.releasedEarly=!0;return}e.ended||!y||Te(e,e.rendered.release(y.currentTime+et))}stop(){this.cancelled=!0;let e=this.voice;!e||e.ended||!y||te(e,y.currentTime,ve)}},J=Object.freeze({playing:!1,release(){},stop(){}});function an(e,t,n){if(!K)return J;let r=Je(e,t.theme);if(!r)return J;let a=tt();if(!a)return J;if(!n&&r.cue.minInterval>0){let o=Qe.get(r.key),c=Zt();if(o!==void 0&&c-o<r.cue.minInterval*1e3)return J;Qe.set(r.key,c)}let s=new rn,i=(o=!0)=>{s.isCancelled||s.attach(o&&K?nn(a,r,t,n):null)};return a.state==="running"?i():rt(a).then(i),s}function ne(e="tap",t={}){return an(e,t,!1)}function st(){let e=y;if(e)for(let t of[...L])te(t,e.currentTime,ve)}function be(e){K=!!e,K||st()}function Ee(e){Number.isFinite(e)&&(ye=N(e,0,1),y&&F&&F.level.gain.setTargetAtTime(ye,y.currentTime,.02))}async function Me(){let e=tt();if(!e||!await rt(e,2e3))return!1;V=!1;let n=nt(e);he(e,"white"),he(e,"pink");let{space:r}=ke();return r&&Ce(e,r,n.input),!0}var sn=["click","press","change","key","hover","focus"],on="[data-ruido]",cn=new Set(["","text","search","email","url","tel","number"]),un=new Set(["radio","checkbox","range","color","date","time","datetime-local","month","week","file"]);function ln(e){return e instanceof HTMLInputElement&&e.type==="password"}function fn(e){return e instanceof HTMLTextAreaElement?!0:e instanceof HTMLInputElement?cn.has(e.type)||e.type==="password":e instanceof HTMLElement&&e.isContentEditable}function dn(e){return e instanceof HTMLSelectElement?!0:e instanceof HTMLInputElement&&un.has(e.type)}function mn(e){let t=e.getAttribute("data-ruido-on");return t&&sn.includes(t)?t:fn(e)?"key":dn(e)?"change":"click"}function pn(e){return e instanceof HTMLInputElement||e instanceof HTMLTextAreaElement?e.value.length===0||e.selectionStart===0&&e.selectionEnd===0:e instanceof HTMLElement&&e.textContent===""}function hn(e,t){if(e.isComposing||e.key==="Process"||e.key==="Dead")return null;let n=e.key==="Backspace"||e.key==="Delete";return(e.metaKey||e.ctrlKey)&&!n||e.repeat&&!n?null:n?e.key==="Backspace"&&pn(t)?null:"delete":e.key===" "?"space":e.key==="Enter"?"enter":e.key.length===1?"printable":null}var yn={printable:{},space:{pitch:-1.5},delete:{pitch:-3},enter:{emphasis:"strong",pitch:-1}};function Xe(e,t){return e.closest(`[${t}]`)?.getAttribute(t)??null}function gn(e){let t={},n=Xe(e,"data-ruido-emphasis");n&&(t.emphasis=n);let r=Xe(e,"data-ruido-theme");r&&(t.theme=r);let a=Number.parseFloat(e.getAttribute("data-ruido-volume")??"");Number.isFinite(a)&&(t.volume=a);let s=Number.parseFloat(e.getAttribute("data-ruido-pitch")??"");return Number.isFinite(s)&&(t.pitch=s),t}function kn(e){return e.matches(":disabled")||e.closest('[aria-disabled="true"]')!==null}var vn=new Set(["","true"]);function Tn(e,t,n){let r=e.getAttribute("data-ruido")?.trim()??"";return vn.has(r)?t:Je(r,n)?r:t}var bn={click:"tap",press:"tap",change:"select",key:"type",hover:"select",focus:"select"},$e=new WeakSet;function D(e,t,n,r){if($e.has(e))return;let a=e.target;if(!(a instanceof Element))return;let s=a.closest(on);if(!s||!t.contains(s)||mn(s)!==n||kn(s)||ln(s))return;let i=r?r(s):{};if(i===null)return;$e.add(e);let o=gn(s),c={...i,...o};i.emphasis&&o.emphasis!=="subtle"&&(c.emphasis=i.emphasis),i.pitch!==void 0&&(c.pitch=i.pitch+(o.pitch??0)),ne(Tn(s,bn[n],c.theme),c)}function En(e){let t=e,n=[["click",r=>D(r,e,"click")],["pointerdown",r=>D(r,e,"press")],["keydown",r=>{let a=r;D(a,e,"key",s=>{let i=hn(a,s);return i?yn[i]:null}),(a.key==="Enter"||a.key===" ")&&!a.repeat&&D(a,e,"press")}],["change",r=>D(r,e,"change")],["focusin",r=>D(r,e,"focus")],["pointerover",r=>{let a=r;a.pointerType&&a.pointerType!=="mouse"||D(a,e,"hover",s=>{let i=a.relatedTarget;return i instanceof Node&&s.contains(i)?null:{}})}]];for(let[r,a]of n)t.addEventListener(r,a,{passive:!0});return()=>{for(let[r,a]of n)t.removeEventListener(r,a)}}var ee=new WeakMap;function we(e){let t=e??(typeof document<"u"?document:void 0);if(!t)return()=>{};let n=ee.get(t);n?n.count++:ee.set(t,{count:1,teardown:En(t)});let r=!1;return()=>{if(r)return;r=!0;let a=ee.get(t);a&&(a.count--,a.count===0&&(a.teardown(),ee.delete(t)))}}return ht(Mn);})();
+window.ruido = ruido;
+</script>
 
 <script>
 /* ============================================================
@@ -1256,7 +1302,7 @@ function getHost(url) {
 function renderNav() {
   const nav = $('#nav');
   nav.innerHTML = DATA.map(cat => `
-    <li data-target="${cat.id}">
+    <li data-target="${cat.id}" data-ruido="tap">
       <span>${cat.title}</span>
       <span class="count">${String(cat.resources.length).padStart(2, '0')}</span>
     </li>
@@ -1285,7 +1331,7 @@ function renderCategories() {
         ${cat.resources.length === 0
           ? `<div class="empty">No resources in this category yet.</div>`
           : cat.resources.map(r => `
-            <a class="resource" href="${r.url}" target="_blank" rel="noopener">
+            <a class="resource" data-ruido="open" data-ruido-emphasis="subtle" href="${r.url}" target="_blank" rel="noopener">
               <div class="resource-head">
                 <img class="resource-favicon" src="https://www.google.com/s2/favicons?sz=64&domain=${getHost(r.url)}" alt="" loading="lazy" width="16" height="16" onerror="this.style.display='none'" />
                 <div class="resource-name">${r.name}</div>
@@ -1356,6 +1402,7 @@ function setupSearch() {
     // no-results message
     let noRes = $('#noResults');
     if (!anyVisible && q !== '') {
+      if (!noRes || noRes.style.display === 'none') playSound('warning', { emphasis: 'subtle' });
       if (!noRes) {
         noRes = document.createElement('div');
         noRes.id = 'noResults';
@@ -1386,9 +1433,68 @@ function setupTheme() {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('lib-theme', root.dataset.theme); } catch (e) {}
     updateLabel();
+    playSound('toggle');
   });
 
   updateLabel();
+}
+
+/* ---------- Sound (ruido) ----------
+   Clicks and typing: data-ruido attributes, played by ruido.bind().
+   Hover and keyboard focus: handled below, softer than clicks. */
+
+const HOVER_SOUND = { emphasis: 'subtle', volume: 0.35 };
+const HOVER_TARGETS = '.resource, #nav li, .sidebar-tools button, #backTop, .footer-curator';
+
+function playSound(cue, options) {
+  if (window.ruido) ruido.play(cue, options);
+}
+
+function setupSound() {
+  const button = $('#soundToggle');
+  if (!window.ruido) { button.style.display = 'none'; return; }
+
+  let on = true;
+  try { on = localStorage.getItem('lib-sound') !== 'off'; } catch (e) {}
+
+  const apply = () => {
+    ruido.setEnabled(on);
+    button.setAttribute('aria-pressed', String(on));
+    button.title = `Turn sounds ${on ? 'off' : 'on'}`;
+  };
+
+  button.addEventListener('click', async () => {
+    on = !on;
+    try { localStorage.setItem('lib-sound', on ? 'on' : 'off'); } catch (e) {}
+    apply();
+    if (on && await ruido.unlock()) playSound('toggle');
+  });
+
+  // Browsers block audio until the first click or key press
+  const canPlay = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+
+  // Scrolling slides cards under a still cursor; only real pointer moves should sound
+  let lastX, lastY;
+  const pointerMoved = (e) => {
+    const moved = e.clientX !== lastX || e.clientY !== lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    return moved;
+  };
+  document.addEventListener('pointermove', pointerMoved, { passive: true });
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || !pointerMoved(e) || !canPlay()) return;
+    const el = e.target.closest(HOVER_TARGETS);
+    if (el && !el.contains(e.relatedTarget)) playSound('select', HOVER_SOUND);
+  }, { passive: true });
+
+  document.addEventListener('focusin', (e) => {
+    if (canPlay() && e.target.matches(HOVER_TARGETS) && e.target.matches(':focus-visible')) playSound('select', HOVER_SOUND);
+  });
+
+  apply();
+  ruido.bind();
 }
 
 /* ---------- Back to top ---------- */
@@ -1408,6 +1514,7 @@ renderCategories();
 updateMeta();
 setupSearch();
 setupTheme();
+setupSound();
 setupBackTop();
 </script>
 
